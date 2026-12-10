@@ -205,6 +205,56 @@ button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
 </main>
 
 <style>
+.calc{background:var(--sunInk);color:#f3f3f3}
+.calc h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.calc .sub{color:#cfcfcf;margin:0 0 22px;max-width:680px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.fields{display:grid;gap:14px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field small{display:block;color:#a9a9a9;font-size:14px;margin-top:4px}
+.inp{display:flex;align-items:center;background:#fff;border-radius:12px;overflow:hidden;border:3px solid transparent}
+.inp:focus-within{border-color:var(--sun)}
+.inp span{padding:0 12px;color:#555;font-weight:600}
+.inp input{flex:1;border:0;font:600 20px Inter,sans-serif;padding:12px 12px 12px 0;color:#151515;background:#fff;width:100%}
+.inp input:focus{outline:none}
+.res{background:var(--sun);color:#151515;border-radius:20px;padding:24px;display:grid;gap:14px}
+.res .big small{display:block;font-weight:600;font-size:16px}
+.res .big b{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(40px,7vw,60px);line-height:1.05}
+.rows{display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-top:2px solid rgba(0,0,0,.12);padding-top:8px;font-size:17px}
+.rows b{white-space:nowrap}
+.note{font-size:14px;color:#333;margin:0}
+.warn{background:#fff;color:#8f1238;border-radius:12px;padding:12px;font-weight:600}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band calc" id="calc" aria-labelledby="cTitle">
+  <div class="wrap">
+    <h2 id="cTitle">Calculadora de precio y margen</h2>
+    <p class="sub">Descubre cuánto cobrar para cubrir tus costos y ganar de verdad. Sirve para cualquier producto o servicio.</p>
+    <div class="cgrid">
+      <div class="fields">
+        <div class="field"><label for="cUnit">Costo de cada unidad</label><div class="inp"><span>S/</span><input id="cUnit" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small>Materiales o lo que te cuesta comprar el producto.</small></div>
+        <div class="field"><label for="cVar">Otros costos por unidad</label><div class="inp"><span>S/</span><input id="cVar" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small>Empaque, transporte, comisiones por venta.</small></div>
+        <div class="field"><label for="cFix">Gastos fijos del mes</label><div class="inp"><span>S/</span><input id="cFix" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div><small>Alquiler, luz, internet, sueldos.</small></div>
+        <div class="field"><label for="cQty">Unidades que vendes al mes</label><div class="inp"><span>#</span><input id="cQty" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></div></div>
+        <div class="field"><label for="cMar">Ganancia que quieres sobre el precio</label><div class="inp"><span>%</span><input id="cMar" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="30"></div><small>Por ejemplo, 30% significa que de cada S/ 100 que vendes, S/ 30 son ganancia.</small></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="big"><small>Precio sugerido por unidad</small><b id="rPrice">S/ 0.00</b></div>
+        <div class="rows">
+          <div><span>Costo total por unidad</span><b id="rCost">S/ 0.00</b></div>
+          <div><span>Ganancia por unidad</span><b id="rGain">S/ 0.00</b></div>
+          <div><span>Ganancia estimada al mes</span><b id="rMonth">S/ 0</b></div>
+          <div><span>Unidades para no perder (equilibrio)</span><b id="rBreak">0</b></div>
+        </div>
+        <div class="warn" id="rWarn" hidden></div>
+        <p class="note">Cálculo orientativo. El precio no incluye IGV: si emites factura, súmalo según tu régimen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .foot{background:var(--sunInk);color:#f3f3f3}
 .foot h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:10px}
 .foot p{margin:0 0 18px;color:#cfcfcf;max-width:620px}
@@ -226,6 +276,7 @@ const WA='51993224286';
 const NAMES={comerciante:'comerciante de emporio',fabricante:'fabricante o taller',emprendedor:'emprendedor'};
 const ITEMS=[
  {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',need:['ordenar','empezar'],for:['comerciante','fabricante','emprendedor']},
+ {n:'Calculadora de precio',k:'free',d:'Calcula cuánto cobrar para cubrir tus costos y ganar lo que quieres, con tu punto de equilibrio.',url:'#calc',go:'Calcular mi precio',need:['vender','ordenar','empezar'],for:['comerciante','fabricante','emprendedor']},
  {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',need:['capital','ordenar','empezar'],rub:['textil'],for:['comerciante','fabricante','emprendedor']},
  {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',need:['vender','ordenar'],for:['comerciante','fabricante','emprendedor']},
  {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',need:['proteger'],for:['comerciante','fabricante','emprendedor']},
@@ -265,7 +316,7 @@ function render(){
   document.getElementById('vSub').textContent=sub;
   document.getElementById('grid').innerHTML=list.map(it=>{
     const rec=need?it.need.includes(need):(prof&&it.for.includes(prof));
-    const link=it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.go)+'</a>':'';
+    const link=it.url?'<a class="btn" href="'+esc(it.url)+'"'+(it.url[0]==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(it.go)+'</a>':'';
     const ask='<a class="btn wa" href="'+esc(wa(msg(it.n)))+'" target="_blank" rel="noopener">'+(it.k==='soon'?'Avísame cuando esté':'Me interesa')+'</a>';
     return '<article class="card'+(rec?' rec':'')+'" data-n="'+esc(it.n)+'"><div class="tags">'+(rec?'<span class="tag forU">Para ti</span>':'')+'<span class="tag '+it.k+'">'+KL[it.k]+'</span></div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+link+ask+'</article>';
   }).join('');
@@ -308,12 +359,13 @@ const ICO={
 const BADGES=[
  {id:'perfil',n:'Perfil listo',d:'Elegiste perfil, rubro y necesidad',h:'Elige perfil, rubro y necesidad',i:'user'},
  {id:'diag',n:'Diagnóstico hecho',d:'Abriste Gama Impulsa',h:'Abre Gama Impulsa',i:'check'},
- {id:'costos',n:'Costos claros',d:'Abriste Ruta Gamarra',h:'Abre Ruta Gamarra',i:'calc'},
+ {id:'precio',n:'Precio calculado',d:'Calculaste el precio de tu producto',h:'Usa la calculadora de precio',i:'calc'},
+ {id:'costos',n:'Ruta Gamarra',d:'Abriste Ruta Gamarra',h:'Abre Ruta Gamarra',i:'check'},
  {id:'ventas',n:'Ventas con IA',d:'Pediste información de MaravIA',h:'Pide información de MaravIA',i:'chat'},
  {id:'protegido',n:'Negocio protegido',d:'Pediste tu seguro de vida',h:'Pide tu seguro de vida',i:'shield'},
  {id:'capital',n:'Plan de capital',d:'Pediste asesoría en fondos',h:'Pide asesoría en fondos',i:'coin'}
 ];
-const LEVELS=[['Emprendedor',0],['Comerciante',3],['Empresario Wayki',5]];
+const LEVELS=[['Emprendedor',0],['Comerciante',3],['Empresario Wayki',6]];
 let got={};try{got=JSON.parse(localStorage.getItem('wk_badges')||'{}')}catch(e){}
 function award(id){if(got[id])return;got[id]=1;try{localStorage.setItem('wk_badges',JSON.stringify(got))}catch(e){}const b=BADGES.find(x=>x.id===id);toast('Insignia ganada: <i>'+esc(b.n)+'</i> +20 puntos');drawLvl()}
 let tt;function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
@@ -339,6 +391,29 @@ document.getElementById('grid').addEventListener('click',e=>{const a=e.target.cl
   if(n==='Fondos no reembolsables'&&w)award('capital');
 });
 drawLvl();
+
+const CF=['cUnit','cVar','cFix','cQty','cMar'];
+const money=(v,d=2)=>'S/ '+v.toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
+let cs={};try{cs=JSON.parse(localStorage.getItem('wk_calc')||'{}')}catch(e){}
+CF.forEach(id=>{if(cs[id]!=null&&cs[id]!=='')document.getElementById(id).value=cs[id]});
+function calcRun(user){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const unit=v('cUnit'),vr=v('cVar'),fix=v('cFix'),qty=Math.floor(v('cQty')),mar=v('cMar');
+  const w=document.getElementById('rWarn');w.hidden=true;
+  CF.forEach(id=>cs[id]=document.getElementById(id).value);try{localStorage.setItem('wk_calc',JSON.stringify(cs))}catch(e){}
+  if(mar>=90){w.textContent='La ganancia debe ser menor a 90% del precio.';w.hidden=false;return}
+  const varU=unit+vr,cost=varU+(qty>0?fix/qty:0),price=cost/(1-mar/100),gain=price-cost;
+  document.getElementById('rPrice').textContent=money(price);
+  document.getElementById('rCost').textContent=money(cost);
+  document.getElementById('rGain').textContent=money(gain);
+  document.getElementById('rMonth').textContent=money(gain*qty,0);
+  const be=price>varU?Math.ceil(fix/(price-varU)):0;
+  document.getElementById('rBreak').textContent=fix>0&&price>varU?be.toLocaleString('es-PE')+' al mes':'—';
+  if(qty>0&&fix>0&&be>qty){w.textContent='Con estas ventas no cubres tus gastos fijos: necesitas vender al menos '+be.toLocaleString('es-PE')+' unidades al mes.';w.hidden=false}
+  if(user&&unit>0&&qty>0)award('precio');
+}
+CF.forEach(id=>document.getElementById(id).addEventListener('input',()=>calcRun(true)));
+calcRun(false);
 }
 </script>
 </body>
