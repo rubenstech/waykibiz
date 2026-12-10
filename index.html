@@ -58,6 +58,12 @@ button,a.btn{font:inherit}
 .prof[aria-pressed=true]{background:var(--sunInk);color:#fff}
 .prof[aria-pressed=true] span{color:#ddd}
 @media(max-width:600px){.profiles{grid-template-columns:minmax(0,1fr)}.prof{min-height:72px}}
+.more{margin-top:22px;display:grid;gap:18px}
+.more[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:8px 16px;border:2px solid var(--sunInk);border-radius:99px;background:#fff;color:var(--sunInk);font:600 16px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sunInk);color:#fff}
+.more .who{margin-bottom:8px;font-size:19px}
 </style>
 <header class="band top">
   <div class="wrap">
@@ -68,6 +74,10 @@ button,a.btn{font:inherit}
       <button class="prof" type="button" data-p="comerciante" aria-pressed="false"><b>Comerciante de emporio</b><span>Tienda o puesto en Gamarra, Productores u otro emporio</span></button>
       <button class="prof" type="button" data-p="fabricante" aria-pressed="false"><b>Fabricante o taller</b><span>Confección, estampado, bordado u otra producción</span></button>
       <button class="prof" type="button" data-p="emprendedor" aria-pressed="false"><b>Emprendedor</b><span>Estás empezando o haciendo crecer tu negocio</span></button>
+    </div>
+    <div class="more" id="more" hidden>
+      <div><div class="who" id="rTitle">¿Cuál es tu rubro?</div><div class="chips" id="rubros" role="group" aria-labelledby="rTitle"></div></div>
+      <div><div class="who" id="nTitle">¿Qué necesitas hoy?</div><div class="chips" id="needs" role="group" aria-labelledby="nTitle"></div></div>
     </div>
   </div>
 </header>
@@ -175,41 +185,59 @@ button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
 const WA='51993224286';
 const NAMES={comerciante:'comerciante de emporio',fabricante:'fabricante o taller',emprendedor:'emprendedor'};
 const ITEMS=[
- {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',for:['comerciante','fabricante','emprendedor']},
- {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',for:['comerciante','fabricante','emprendedor']},
- {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',for:['comerciante','fabricante','emprendedor']},
- {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',for:['comerciante','fabricante','emprendedor']},
- {n:'Fondos no reembolsables',k:'ally',d:'Asesoría para postular a fondos que no se devuelven y a beneficios tributarios para innovar.',for:['emprendedor','fabricante','comerciante']},
- {n:'Internet para tu negocio',k:'soon',d:'Planes de internet con condiciones preferenciales para comerciantes. Pronto en Waykibiz.',for:['comerciante']}
+ {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',need:['ordenar','empezar'],for:['comerciante','fabricante','emprendedor']},
+ {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',need:['capital','ordenar','empezar'],rub:['textil'],for:['comerciante','fabricante','emprendedor']},
+ {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',need:['vender','ordenar'],for:['comerciante','fabricante','emprendedor']},
+ {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',need:['proteger'],for:['comerciante','fabricante','emprendedor']},
+ {n:'Fondos no reembolsables',k:'ally',d:'Asesoría para postular a fondos que no se devuelven y a beneficios tributarios para innovar.',need:['capital','empezar'],for:['emprendedor','fabricante','comerciante']},
+ {n:'Internet para tu negocio',k:'soon',d:'Planes de internet con condiciones preferenciales para comerciantes. Pronto en Waykibiz.',need:['vender'],for:['comerciante','fabricante']}
 ];
+const RUBROS=[['textil','Textil y confección'],['abarrotes','Abarrotes y alimentos'],['calzado','Calzado'],['tecnologia','Tecnología'],['belleza','Belleza'],['comida','Comida y restaurante'],['otro','Otro']];
+const NEEDS=[['vender','Vender más'],['ordenar','Ordenar mi negocio'],['capital','Conseguir capital'],['proteger','Proteger a mi familia y negocio'],['empezar','Empezar o crecer']];
+const lab=(arr,k)=>(arr.find(x=>x[0]===k)||[,''])[1];
 const KL={free:'Gratis',ally:'Aliado',soon:'Próximamente'};
-let prof=null;
-try{prof=localStorage.getItem('wk_prof')}catch(e){}
+let prof=null,rub=null,need=null;
+try{prof=localStorage.getItem('wk_prof');rub=localStorage.getItem('wk_rub');need=localStorage.getItem('wk_need')}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function who(){
+  let t=prof?'Soy '+NAMES[prof]:'';
+  if(prof&&rub&&rub!=='otro')t+=' del rubro '+lab(RUBROS,rub).toLowerCase();
+  if(t)t+='. ';
+  if(need)t+='Necesito '+lab(NEEDS,need).toLowerCase()+'. ';
+  return t;
+}
 function msg(item){
-  const who=prof?'Soy '+NAMES[prof]+'. ':'';
-  return 'Hola, vengo de Waykibiz. '+who+'Me interesa: '+item+'.';
+  const who_=who();
+  return 'Hola, vengo de Waykibiz. '+who_+'Me interesa: '+item+'.';
 }
 function render(){
   document.querySelectorAll('.prof').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===prof)));
-  const list=ITEMS.slice().sort((a,b)=>(prof?(b.for.includes(prof)-a.for.includes(prof)):0));
+  document.getElementById('more').hidden=!prof;
+  document.getElementById('rubros').innerHTML=RUBROS.map(r=>'<button class="chip" type="button" data-r="'+r[0]+'" aria-pressed="'+(r[0]===rub)+'">'+r[1]+'</button>').join('');
+  document.getElementById('needs').innerHTML=NEEDS.map(r=>'<button class="chip" type="button" data-n="'+r[0]+'" aria-pressed="'+(r[0]===need)+'">'+r[1]+'</button>').join('');
+  const score=it=>(need&&it.need.includes(need)?4:0)+(prof&&it.for.includes(prof)?1:0)+(rub&&it.rub&&it.rub.includes(rub)?2:0);
+  const list=ITEMS.slice().sort((a,b)=>score(b)-score(a));
   document.getElementById('vTitle').textContent=prof?'Recomendado para ti':'La vitrina';
-  document.getElementById('vSub').textContent=prof?'Primero lo que más le sirve a un '+NAMES[prof]+'. Más abajo, el resto de la vitrina.':'Elige tu tipo de negocio arriba y te mostramos primero lo que más te sirve.';
+  let sub='Elige tu tipo de negocio arriba y te mostramos primero lo que más te sirve.';
+  if(prof){sub='Para un '+NAMES[prof]+(rub&&rub!=='otro'?' de '+lab(RUBROS,rub).toLowerCase():'')+(need?' que quiere '+lab(NEEDS,need).toLowerCase():'')+': primero lo que más te sirve.'}
+  document.getElementById('vSub').textContent=sub;
   document.getElementById('grid').innerHTML=list.map(it=>{
-    const rec=prof&&it.for.includes(prof);
+    const rec=need?it.need.includes(need):(prof&&it.for.includes(prof));
     const link=it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.go)+'</a>':'';
     const ask='<a class="btn wa" href="'+esc(wa(msg(it.n)))+'" target="_blank" rel="noopener">'+(it.k==='soon'?'Avísame cuando esté':'Me interesa')+'</a>';
     return '<article class="card'+(rec?' rec':'')+'"><div class="tags">'+(rec?'<span class="tag forU">Para ti</span>':'')+'<span class="tag '+it.k+'">'+KL[it.k]+'</span></div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+link+ask+'</article>';
   }).join('');
-  document.getElementById('ask').href=wa('Hola, vengo de Waykibiz. '+(prof?'Soy '+NAMES[prof]+'. ':'')+'Necesito ayuda con mi negocio.');
+  document.getElementById('ask').href=wa('Hola, vengo de Waykibiz. '+who()+(need?'':'Necesito ayuda con mi negocio.'));
 }
 document.querySelectorAll('.prof').forEach(b=>b.addEventListener('click',()=>{
-  prof=b.dataset.p;
-  try{localStorage.setItem('wk_prof',prof)}catch(e){}
+  prof=b.dataset.p;save('wk_prof',prof);
   render();mark(1);
-  document.getElementById('vTitle').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('more').scrollIntoView({behavior:'smooth',block:'center'});
 }));
+document.getElementById('rubros').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;rub=c.dataset.r;save('wk_rub',rub);render()});
+document.getElementById('needs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;need=c.dataset.n;save('wk_need',need);render();document.getElementById('vTitle').scrollIntoView({behavior:'smooth',block:'start'})});
 render();
 
 const steps=document.getElementById('steps');
