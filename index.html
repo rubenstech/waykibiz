@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waykibiz</title>
+<meta name="claude:search" content="Waykibiz es un marketplace de prueba para comerciantes: eliges tu tipo de negocio y ves herramientas gratuitas y soluciones de aliados recomendadas para ti. Cada tarjeta abre la herramienta o un mensaje de WhatsApp para pedir información. Se ve como un directorio de tiendas con letreros de colores, estilo galería comercial.">
+<meta name="description" content="Herramientas gratuitas y soluciones de aliados para comerciantes y emprendedores, todo en un solo lugar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Waykibiz">
+<meta property="og:title" content="Waykibiz · Tu pata en los negocios">
+<meta property="og:description" content="Herramientas gratuitas y soluciones de aliados para comerciantes y emprendedores, todo en un solo lugar.">
+<meta property="og:url" content="https://waykibiz.vercel.app/">
+<meta property="og:image" content="https://waykibiz.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://waykibiz.vercel.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, de pata, como un vecino de galería que te recomienda dónde ir.
+   IDEA: el directorio de una galería comercial: letreros de tiendas, cada uno una solución.
+   PICTURE: el selector de perfil y la vitrina de letreros son el producto mismo.
+   COLOUR+TYPE: amarillo toldo de mercado, tinta casi negra, fucsia de acento; Rubik + Inter.
+   LAYOUT: banda amarilla con marca y perfiles, luego la vitrina en grilla, cierre oscuro. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f3f3f3);--soft:light-dark(#5b5b5b,#b9b9b9);--sun:#ffd23f;--sunInk:#151515;--acc:#e0245e;--card:light-dark(#ffffff,#1e1e1e);--line:light-dark(#e6e6e6,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,a.btn{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:var(--sunInk)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:clamp(48px,7vw,64px);height:clamp(48px,7vw,64px);flex:none;filter:drop-shadow(4px 4px 0 #151515)}
+.brand h1{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:-.02em}
+.brand p{margin:0;font-size:20px;font-weight:600}
+.lead{font-size:19px;max-width:640px;margin:18px 0 26px}
+.who{font-family:Rubik,sans-serif;font-size:22px;font-weight:700;margin-bottom:12px}
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prof{min-height:96px;border:3px solid var(--sunInk);background:#fff;color:var(--sunInk);border-radius:16px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.prof b{font-family:Rubik,sans-serif;font-size:21px}
+.prof span{font-size:15px;color:#444}
+.prof:hover{transform:translateY(-2px)}
+.prof[aria-pressed=true]{background:var(--sunInk);color:#fff}
+.prof[aria-pressed=true] span{color:#ddd}
+@media(max-width:600px){.profiles{grid-template-columns:minmax(0,1fr)}.prof{min-height:72px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div class="brand"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M108 160 L182 372 L256 236 L330 372 L404 160" fill="none" stroke="#151515" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412" cy="104" r="34" fill="#e0245e"/></svg><h1>Waykibiz</h1><p>Tu pata en los negocios</p></div>
+    <p class="lead">Herramientas gratuitas y soluciones de aliados para comerciantes y emprendedores, todo en un solo lugar.</p>
+    <div class="who" id="whoTitle">¿Qué tipo de negocio tienes?</div>
+    <div class="profiles" role="group" aria-labelledby="whoTitle">
+      <button class="prof" type="button" data-p="comerciante" aria-pressed="false"><b>Comerciante de emporio</b><span>Tienda o puesto en Gamarra, Productores u otro emporio</span></button>
+      <button class="prof" type="button" data-p="promotor" aria-pressed="false"><b>Promotor de seguros</b><span>Vendes seguros de vida y orientas a tus clientes</span></button>
+      <button class="prof" type="button" data-p="emprendedor" aria-pressed="false"><b>Emprendedor</b><span>Estás empezando o haciendo crecer tu negocio</span></button>
+    </div>
+  </div>
+</header>
+
+<style>
+.vit h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.vit .sub{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.rec{border-color:var(--ink);box-shadow:6px 6px 0 var(--sun)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#f1f1f1,#2b2b2b)}
+.tag.free{background:#d8f5e3;color:#135c32}
+.tag.ally{background:#ffe0ea;color:#8f1238}
+.tag.soon{background:light-dark(#eee,#333);color:var(--soft)}
+.tag.forU{background:var(--sun);color:var(--sunInk)}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--soft);flex:1}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn.wa{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--soft)}
+</style>
+<main class="band vit">
+  <div class="wrap">
+    <h2 id="vTitle">La vitrina</h2>
+    <p class="sub" id="vSub">Elige tu tipo de negocio arriba y te mostramos primero lo que más te sirve.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.foot{background:var(--sunInk);color:#f3f3f3}
+.foot h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:10px}
+.foot p{margin:0 0 18px;color:#cfcfcf;max-width:620px}
+.foot .btn{max-width:340px;border-color:var(--sun);background:var(--sun);color:var(--sunInk)}
+.fine{font-size:14px;color:#9a9a9a;margin-top:26px}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <h2>¿No encuentras lo que necesitas?</h2>
+    <p>Cuéntanos qué le falta a tu negocio y te ayudamos a encontrar la solución.</p>
+    <a class="btn" id="ask" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <p class="fine">Versión de prueba de Waykibiz. Las herramientas son orientativas; los servicios de aliados se confirman por WhatsApp. WhatsApp: +51 993 224 286</p>
+  </div>
+</footer>
+
+<script>
+{
+const WA='51993224286';
+const NAMES={comerciante:'comerciante de emporio',promotor:'promotor de seguros',emprendedor:'emprendedor'};
+const ITEMS=[
+ {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',for:['comerciante','emprendedor']},
+ {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',for:['comerciante','emprendedor']},
+ {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',for:['comerciante','emprendedor']},
+ {n:'Atención Express',k:'free',d:'Orienta en un minuto qué tipo de seguro de vida conviene según edad, sexo y lo que busca el cliente.',url:'https://atencion-express-smartworld-ai.vercel.app/',go:'Abrir Atención Express',for:['promotor','comerciante']},
+ {n:'Necesidades de protección',k:'free',d:'Cifras orientativas de cobertura por necesidad: familia, educación, jubilación, persona clave y más.',url:'https://atencion-express-necesidades.vercel.app/',go:'Ver cifras orientativas',for:['promotor']},
+ {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',for:['comerciante','emprendedor','promotor']},
+ {n:'Fondos no reembolsables',k:'ally',d:'Asesoría para postular a fondos que no se devuelven y a beneficios tributarios para innovar.',for:['emprendedor','comerciante']},
+ {n:'Internet para tu negocio',k:'soon',d:'Planes de internet con condiciones preferenciales para comerciantes. Pronto en Waykibiz.',for:['comerciante']}
+];
+const KL={free:'Gratis',ally:'Aliado',soon:'Próximamente'};
+let prof=null;
+try{prof=localStorage.getItem('wk_prof')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function msg(item){
+  const who=prof?'Soy '+NAMES[prof]+'. ':'';
+  return 'Hola, vengo de Waykibiz. '+who+'Me interesa: '+item+'.';
+}
+function render(){
+  document.querySelectorAll('.prof').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===prof)));
+  const list=ITEMS.slice().sort((a,b)=>(prof?(b.for.includes(prof)-a.for.includes(prof)):0));
+  document.getElementById('vTitle').textContent=prof?'Recomendado para ti':'La vitrina';
+  document.getElementById('vSub').textContent=prof?'Primero lo que más le sirve a un '+NAMES[prof]+'. Más abajo, el resto de la vitrina.':'Elige tu tipo de negocio arriba y te mostramos primero lo que más te sirve.';
+  document.getElementById('grid').innerHTML=list.map(it=>{
+    const rec=prof&&it.for.includes(prof);
+    const link=it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.go)+'</a>':'';
+    const ask='<a class="btn wa" href="'+esc(wa(msg(it.n)))+'" target="_blank" rel="noopener">'+(it.k==='soon'?'Avísame cuando esté':'Me interesa')+'</a>';
+    return '<article class="card'+(rec?' rec':'')+'"><div class="tags">'+(rec?'<span class="tag forU">Para ti</span>':'')+'<span class="tag '+it.k+'">'+KL[it.k]+'</span></div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+link+ask+'</article>';
+  }).join('');
+  document.getElementById('ask').href=wa('Hola, vengo de Waykibiz. '+(prof?'Soy '+NAMES[prof]+'. ':'')+'Necesito ayuda con mi negocio.');
+}
+document.querySelectorAll('.prof').forEach(b=>b.addEventListener('click',()=>{
+  prof=b.dataset.p;
+  try{localStorage.setItem('wk_prof',prof)}catch(e){}
+  render();
+  document.getElementById('vTitle').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+render();
+}
+</script>
+</body>
+</html>
