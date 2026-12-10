@@ -73,6 +73,46 @@ button,a.btn{font:inherit}
 </header>
 
 <style>
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.steps{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--sun)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:Rubik,sans-serif;font-weight:800;font-size:22px}
+.step svg{width:64px;height:64px}
+.step h3{font-size:22px}
+.step p{margin:0;color:var(--soft)}
+.arrow{flex:none;width:56px;display:grid;place-items:center}
+.arrow svg{width:40px;height:40px}
+@media(max-width:760px){.steps{flex-direction:column}.arrow{width:auto;height:48px}.arrow svg{transform:rotate(90deg)}}
+</style>
+<section class="band how" aria-labelledby="howTitle">
+  <div class="wrap">
+    <h2 id="howTitle">Cómo funciona Waykibiz</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="10" fill="#ffd23f"/><circle cx="24" cy="28" r="7" fill="#151515"/><path d="M14 46c2-7 7-10 10-10s8 3 10 10" fill="#151515"/><rect x="38" y="22" width="14" height="5" rx="2.5" fill="#151515"/><rect x="38" y="32" width="10" height="5" rx="2.5" fill="#151515"/></svg>
+        <h3>Elige tu perfil</h3>
+        <p>Cuéntanos qué tipo de negocio tienes: comerciante, promotor o emprendedor.</p>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step">
+        <div class="num">2</div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="22" height="22" rx="6" fill="#ffd23f"/><rect x="34" y="8" width="22" height="22" rx="6" fill="#151515"/><rect x="8" y="34" width="22" height="22" rx="6" fill="#151515"/><rect x="34" y="34" width="22" height="22" rx="6" fill="#e0245e"/></svg>
+        <h3>Usa herramientas gratis</h3>
+        <p>Haz tu diagnóstico, calcula tus costos y descubre qué le falta a tu negocio.</p>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step">
+        <div class="num">3</div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H28l-12 10v-10h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#e0245e"/><path d="M20 30l7 7 15-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Te conectamos con la solución</h3>
+        <p>Pide por WhatsApp lo que necesitas: ventas con IA, seguros, fondos y más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .vit h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .vit .sub{color:var(--soft);margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
