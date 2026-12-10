@@ -73,7 +73,19 @@ button,a.btn{font:inherit}
 </header>
 
 <style>
-.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.hint{margin:0 0 22px;color:var(--soft)}.hint b{color:var(--ink)}
+button.step{font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .5s}
+button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
+.go{font-weight:600;color:var(--acc);margin-top:auto}
+.step.done{border-color:#2e9d5b;box-shadow:6px 6px 0 #b8f0cd}.step.done .num{background:#2e9d5b;color:#fff}
+.steps.pre .step{opacity:0;transform:translateY(18px)}
+.steps.in .step:nth-of-type(2){transition-delay:.15s}.steps.in .step:nth-of-type(3){transition-delay:.3s}
+.arrow svg{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-width:760px){@keyframes nudge{50%{transform:rotate(90deg) translateX(6px)}}.arrow svg{animation-name:nudgev}}
+@keyframes nudgev{0%,100%{transform:rotate(90deg)}50%{transform:rotate(90deg) translateX(6px)}}
+.flash{animation:flash 1.2s ease 2}@keyframes flash{50%{box-shadow:0 0 0 6px var(--acc)}}
 .steps{display:flex;align-items:stretch;gap:0}
 .step{flex:1;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--sun)}
 .num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:Rubik,sans-serif;font-weight:800;font-size:22px}
@@ -87,27 +99,31 @@ button,a.btn{font:inherit}
 <section class="band how" aria-labelledby="howTitle">
   <div class="wrap">
     <h2 id="howTitle">Cómo funciona Waykibiz</h2>
-    <div class="steps">
-      <div class="step">
+    <p class="hint">Toca cada paso. <b id="prog">Tu avance: 0 de 3</b></p>
+    <div class="steps pre" id="steps">
+      <button class="step" type="button" data-s="1">
         <div class="num">1</div>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="10" fill="#ffd23f"/><circle cx="24" cy="28" r="7" fill="#151515"/><path d="M14 46c2-7 7-10 10-10s8 3 10 10" fill="#151515"/><rect x="38" y="22" width="14" height="5" rx="2.5" fill="#151515"/><rect x="38" y="32" width="10" height="5" rx="2.5" fill="#151515"/></svg>
         <h3>Elige tu perfil</h3>
         <p>Cuéntanos qué tipo de negocio tienes: comerciante, promotor o emprendedor.</p>
-      </div>
+        <span class="go">Elegir ahora →</span>
+      </button>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="step">
+      <button class="step" type="button" data-s="2">
         <div class="num">2</div>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="22" height="22" rx="6" fill="#ffd23f"/><rect x="34" y="8" width="22" height="22" rx="6" fill="#151515"/><rect x="8" y="34" width="22" height="22" rx="6" fill="#151515"/><rect x="34" y="34" width="22" height="22" rx="6" fill="#e0245e"/></svg>
         <h3>Usa herramientas gratis</h3>
         <p>Haz tu diagnóstico, calcula tus costos y descubre qué le falta a tu negocio.</p>
-      </div>
+        <span class="go">Ver herramientas →</span>
+      </button>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="step">
+      <button class="step" type="button" data-s="3">
         <div class="num">3</div>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H28l-12 10v-10h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#e0245e"/><path d="M20 30l7 7 15-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Te conectamos con la solución</h3>
         <p>Pide por WhatsApp lo que necesitas: ventas con IA, seguros, fondos y más.</p>
-      </div>
+        <span class="go">Escribir por WhatsApp →</span>
+      </button>
     </div>
   </div>
 </section>
@@ -193,10 +209,27 @@ function render(){
 document.querySelectorAll('.prof').forEach(b=>b.addEventListener('click',()=>{
   prof=b.dataset.p;
   try{localStorage.setItem('wk_prof',prof)}catch(e){}
-  render();
+  render();mark(1);
   document.getElementById('vTitle').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 render();
+
+const steps=document.getElementById('steps');
+let done={};try{done=JSON.parse(localStorage.getItem('wk_done')||'{}')}catch(e){}
+if(prof)done[1]=1;
+function mark(n){done[n]=1;try{localStorage.setItem('wk_done',JSON.stringify(done))}catch(e){}paint()}
+function paint(){let c=0;document.querySelectorAll('.step').forEach(b=>{const n=b.dataset.s,ok=!!done[n];b.classList.toggle('done',ok);b.querySelector('.num').textContent=ok?'\u2713':n;if(ok)c++});document.getElementById('prog').textContent=c===3?'\u00a1Completaste los 3 pasos!':'Tu avance: '+c+' de 3'}
+function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){steps.classList.add('in');steps.classList.remove('pre');io.disconnect()}},{threshold:.2});io.observe(steps)}else{steps.classList.remove('pre')}
+document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{
+  const n=b.dataset.s;
+  if(n==='1'){const p=document.querySelector('.profiles');p.scrollIntoView({behavior:'smooth',block:'center'});p.querySelectorAll('.prof').forEach(flash)}
+  if(n==='2'){document.getElementById('vTitle').scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.tag.free'))flash(c)})}
+  if(n==='3'){window.open(document.getElementById('ask').href,'_blank','noopener');mark(3)}
+}));
+document.getElementById('grid').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;mark(a.classList.contains('wa')?3:2)});
+document.getElementById('ask').addEventListener('click',()=>mark(3));
+paint();
 }
 </script>
 </body>
