@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waykibiz · Presentación</title>
+<meta name="claude:search" content="Presentación web interactiva de Waykibiz para aliados, marcas e inversionistas. Se avanza lámina por lámina como en un juego: cada lámina suma puntos, se desbloquean insignias al explorar el ecosistema, el modelo de ingresos y la ruta, y al final hay botones para contactar por WhatsApp. Estilo amarillo, negro y fucsia, como un pitch deck animado.">
+<meta name="description" content="Waykibiz: el canal de confianza entre los comerciantes y las soluciones que necesitan para crecer. Presentación para aliados, marcas e inversionistas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Waykibiz · Presentación para aliados e inversionistas">
+<meta property="og:description" content="El canal de confianza entre los comerciantes y las soluciones que necesitan para crecer.">
+<meta property="og:url" content="https://waykibiz.vercel.app/presentacion.html">
+<meta property="og:image" content="https://waykibiz.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pitch seguro y cercano. IDEA: un juego de niveles; cada lámina es un nivel que suma puntos.
+   PICTURE: cada lámina es una escena a pantalla completa con piezas que se tocan.
+   COLOUR+TYPE: amarillo toldo, tinta casi negra, fucsia de acento; Rubik + Inter.
+   LAYOUT: barra de puntos arriba, láminas a pantalla completa con desplazamiento, navegación abajo. */
+:root{--sun:#ffd23f;--ink:#17171a;--paper:#fbfaf6;--acc:#e0245e;--soft:#4a4a52;--line:#e2dfd4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px max(3vw,14px);background:var(--ink);color:#fff}
+.hud .brand{font-family:Rubik,sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.hud .brand svg{width:28px;height:28px}
+.xp{flex:1;height:12px;background:#33333a;border-radius:99px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:var(--sun);transition:width .5s}
+.pts{font-weight:600;font-size:15px;white-space:nowrap}
+.pts b{color:var(--sun)}
+@media(max-width:600px){.hud .brand span{display:none}}
+</style>
+<div class="hud">
+  <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M108 160 L182 372 L256 236 L330 372 L404 160" fill="none" stroke="#17171a" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412" cy="104" r="34" fill="#e0245e"/></svg><span>Waykibiz</span></div>
+  <div class="xp" role="progressbar" aria-label="Avance de la presentación" aria-valuemin="0" aria-valuemax="100"><i id="xpbar"></i></div>
+  <div class="pts"><b id="pts">0</b> pts · <span id="badgeCount">0</span>/4 🏅</div>
+</div>
+
+<style>
+.deck{position:fixed;inset:52px 0 72px 0;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.sl{min-height:100%;scroll-snap-align:start;display:flex;align-items:center;padding:clamp(28px,5vw,72px) max(5vw,18px)}
+.sl>.in{max-width:1180px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:22px}
+.sun{background:var(--sun)}.dark{background:var(--ink);color:var(--paper)}
+.eyebrow{font-weight:600;color:var(--acc);font-size:16px}
+.sun .eyebrow{color:var(--ink)}.dark .eyebrow{color:var(--sun)}
+.sl h2{font-size:clamp(32px,5vw,58px);font-weight:800}
+.lead{font-size:clamp(20px,2.4vw,26px);font-weight:600;max-width:820px;margin:0}
+.body{color:var(--soft);margin:0}
+.dark .body{color:#c9c9cf}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.dark .card{background:#232328;border-color:#3a3a42}
+.card h3{font-size:22px}
+.num{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(44px,6vw,64px);line-height:1}
+.num.acc{color:var(--acc)}
+.src{font-size:14px;color:var(--soft);margin:0}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.seen .reveal{opacity:1;transform:none}
+.seen .reveal:nth-child(2){transition-delay:.1s}.seen .reveal:nth-child(3){transition-delay:.2s}.seen .reveal:nth-child(4){transition-delay:.3s}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border:0}
+.chip.alt{background:var(--acc)}
+.hint{font-size:15px;font-weight:600;color:var(--acc);margin:0}
+.dark .hint{color:var(--sun)}.sun .hint{color:var(--ink)}
+</style>
+<main class="deck" id="deck">
+
+<section class="sl sun" data-n="1" aria-label="Portada">
+  <div class="in">
+    <div class="reveal" style="display:flex;align-items:center;gap:18px"><svg viewBox="0 0 512 512" style="width:clamp(64px,10vw,104px);filter:drop-shadow(6px 6px 0 #17171a)" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M108 160 L182 372 L256 236 L330 372 L404 160" fill="none" stroke="#17171a" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412" cy="104" r="34" fill="#e0245e"/></svg><h1 style="font-size:clamp(52px,9vw,110px);font-weight:800">Waykibiz</h1></div>
+    <p class="lead reveal" style="font-size:clamp(24px,3vw,34px)">Tu pata en los negocios</p>
+    <p class="reveal" style="max-width:760px;margin:0">El canal de confianza entre los comerciantes y las soluciones que necesitan para crecer. Una presentación para aliados, marcas e inversionistas.</p>
+    <p class="hint reveal">🎮 Avanza lámina por lámina: cada una suma puntos y algunas esconden insignias.</p>
+  </div>
+</section>
+
+<section class="sl" data-n="2" aria-label="El problema">
+  <div class="in">
+    <p class="eyebrow">Nivel 1 · El problema</p>
+    <h2>Millones de negocios crecen solos, sin herramientas ni guía</h2>
+    <div class="grid">
+      <div class="card reveal"><span class="num">99.1%</span><p class="body">de las empresas formales del Perú son micro y pequeñas empresas.</p></div>
+      <div class="card reveal"><span class="num acc">86.5%</span><p class="body">de las mypes eran informales en 2025.</p></div>
+      <div class="card reveal"><span class="num">1 de 4</span><p class="body">microempresas accede a crédito.</p></div>
+    </div>
+    <p class="src">Fuentes: El Peruano (julio 2026, datos 2024); Gestión (2025); IPE vía Infobae (marzo 2026).</p>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--ink)}
+.st .b{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Rubik,sans-serif;font-weight:800;font-size:22px}
+.st:nth-child(3) .b{background:var(--acc)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sl sun" data-n="3" aria-label="La solución">
+  <div class="in">
+    <p class="eyebrow">Nivel 2 · La solución</p>
+    <h2>Un amigo para los negocios, en tres pasos</h2>
+    <div class="steps">
+      <div class="st reveal"><span class="b">1</span><h3>Elige tu perfil</h3><p class="body">Tipo de negocio, rubro y lo que necesitas hoy.</p></div>
+      <div class="st reveal"><span class="b">2</span><h3>Usa herramientas gratis</h3><p class="body">Diagnóstico, calculadora de precio, rutas de financiamiento, insignias y niveles.</p></div>
+      <div class="st reveal"><span class="b">3</span><h3>Te conectamos</h3><p class="body">Con soluciones de aliados por WhatsApp: ventas con IA, seguros, fondos y más.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sl" data-n="4" aria-label="El producto hoy">
+  <div class="in">
+    <p class="eyebrow">Nivel 3 · El producto hoy</p>
+    <h2>Ya está funcionando</h2>
+    <div class="grid">
+      <div class="card reveal"><h3>✅ Vitrina personalizada</h3><p class="body">Se ordena según perfil, rubro y necesidad de cada negocio.</p></div>
+      <div class="card reveal"><h3>✅ Calculadora de precio</h3><p class="body">Precio sugerido, margen y punto de equilibrio en segundos.</p></div>
+      <div class="card reveal"><h3>✅ Niveles e insignias</h3><p class="body">De Emprendedor a Empresario Wayki.</p></div>
+      <div class="card reveal"><h3>✅ Contacto directo</h3><p class="body">Cada interesado llega por WhatsApp con su perfil y necesidad.</p></div>
+    </div>
+    <p><a class="chip" href="https://waykibiz.vercel.app/" target="_blank" rel="noopener">Probar Waykibiz →</a></p>
+  </div>
+</section>
+
+<style>
+.actors{display:flex;flex-wrap:wrap;gap:10px}
+.actor{min-height:46px;padding:8px 16px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font-weight:600}
+.actor[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel .card{min-height:130px}
+@media(max-width:700px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sl dark" data-n="5" aria-label="El ecosistema">
+  <div class="in">
+    <p class="eyebrow">Nivel 4 · El ecosistema</p>
+    <h2>Todos ganan cuando los negocios crecen</h2>
+    <p class="hint">👆 Toca cada actor para descubrir su lugar. Explóralos todos y gana una insignia.</p>
+    <div class="actors" id="actors"></div>
+    <div class="panel">
+      <div class="card"><p class="eyebrow">Qué gana en Waykibiz</p><h3 id="aGet">Elige un actor</h3></div>
+      <div class="card"><p class="eyebrow">Qué aporta</p><h3 id="aGive">—</h3></div>
+    </div>
+    <p class="body" id="aCount">0 de 6 explorados</p>
+  </div>
+</section>
+
+<style>
+.flip{perspective:900px;cursor:pointer;min-height:190px;border:0;background:none;padding:0;text-align:left}
+.flip .face{height:100%;min-height:190px;border-radius:20px;border:3px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:8px;justify-content:center;transition:transform .5s;backface-visibility:hidden}
+.flip .front{background:var(--sun)}
+.flip .back{background:#fff;position:absolute;inset:0;transform:rotateY(180deg)}
+.flip .wrapf{position:relative;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.flip.on .wrapf{transform:rotateY(180deg)}
+.flip .front small{font-weight:600;color:var(--ink)}
+</style>
+<section class="sl" data-n="6" aria-label="Modelo de ingresos">
+  <div class="in">
+    <p class="eyebrow">Nivel 5 · Modelo de ingresos</p>
+    <h2>Gratis para el comerciante; los aliados pagan por llegar a él</h2>
+    <p class="hint">👆 Voltea las 4 cartas para ganar una insignia.</p>
+    <div class="grid" id="flips"></div>
+    <p class="src">Waykibiz conecta: no presta dinero ni organiza sorteos por su cuenta. Lo hacen aliados autorizados.</p>
+  </div>
+</section>
+
+<section class="sl sun" data-n="7" aria-label="Para marcas y empresas">
+  <div class="in">
+    <p class="eyebrow">Nivel 6 · Para marcas y empresas</p>
+    <h2>Cómo estar presente en Waykibiz</h2>
+    <div class="grid">
+      <div class="card reveal"><h3>Tarjeta en la vitrina</h3><p class="body">Tu producto recomendado a los negocios que lo necesitan.</p></div>
+      <div class="card reveal"><h3>Oferta exclusiva</h3><p class="body">Condiciones especiales para comerciantes Waykibiz.</p></div>
+      <div class="card reveal"><h3>Insignia o premio</h3><p class="body">Patrocina un logro o el premio del mes.</p></div>
+    </div>
+    <div class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><h3 style="color:var(--sun)">⭐ Aliados fundadores</h3><p style="margin:0;color:#ddd">Los primeros aliados acompañan el piloto con condiciones preferentes y presencia destacada desde el inicio.</p></div>
+  </div>
+</section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stg{border:3px solid var(--ink);border-radius:18px;padding:16px;background:#efece2;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--ink);min-height:120px}
+.stg.now{background:var(--sun)}
+.stg[aria-expanded=true]{box-shadow:6px 6px 0 var(--acc)}
+.stg b{font-family:Rubik,sans-serif;font-size:20px}
+.stg small{font-weight:600;color:var(--acc)}
+.detail{border-left:6px solid var(--acc);padding:6px 0 6px 16px;min-height:60px;margin:0}
+@media(max-width:800px){.road{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="sl" data-n="8" aria-label="La ruta">
+  <div class="in">
+    <p class="eyebrow">Nivel 7 · La ruta</p>
+    <h2>Cinco etapas; cada una se apoya en la anterior</h2>
+    <p class="hint">👆 Abre las 5 etapas para ganar una insignia.</p>
+    <div class="road" id="road"></div>
+    <p class="detail" id="roadDetail">Toca una etapa para ver qué incluye y quién paga.</p>
+  </div>
+</section>
+
+<style>
+.map{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pin{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 18px;font-weight:600}
+.pin i{font-style:normal;font-family:Rubik,sans-serif;font-weight:800;color:var(--acc)}
+.arrow{font-size:28px;font-weight:800}
+</style>
+<section class="sl sun" data-n="9" aria-label="Expansión">
+  <div class="in">
+    <p class="eyebrow">Nivel 8 · Expansión</p>
+    <h2>Un modelo replicable, emporio por emporio y país por país</h2>
+    <div class="map">
+      <div class="pin reveal"><i>01</i>Lima: Productores y Gamarra</div><span class="arrow">→</span>
+      <div class="pin reveal"><i>02</i>Perú: emporios de regiones</div><span class="arrow">→</span>
+      <div class="pin reveal"><i>03</i>Región andina: Bolivia y Ecuador</div><span class="arrow">→</span>
+      <div class="pin reveal"><i>04</i>Sudamérica: un Waykibiz por país</div>
+    </div>
+    <p style="margin:0;max-width:760px">Mismas herramientas y estructura en cada país; cambian los aliados, la moneda y la información de fondos y normas locales.</p>
+  </div>
+</section>
+
+<section class="sl" data-n="10" aria-label="Dónde estamos y qué buscamos">
+  <div class="in">
+    <p class="eyebrow">Nivel 9 · Dónde estamos</p>
+    <h2>Listos para el piloto</h2>
+    <div class="grid">
+      <div class="card reveal"><h3>Hoy</h3><p class="body">Versión 1 publicada en diciembre de 2026. Piloto en preparación en el emporio Productores, con unos 1,200 comerciantes. Después, Gamarra, con más de 40,000.</p></div>
+      <div class="card reveal" style="background:var(--ink);color:#fff"><h3 style="color:var(--sun)">Buscamos</h3><p style="margin:0;color:#ddd">Aliados fundadores, marcas que patrocinen insignias y premios, e inversión semilla para escalar a Gamarra.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.final .trophy{font-size:clamp(56px,9vw,90px);line-height:1}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.bd{padding:10px 16px;border-radius:99px;border:2px solid var(--ink);font-weight:600;background:#fff;opacity:.45}
+.bd.on{opacity:1;background:var(--ink);color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="sl sun final" data-n="11" aria-label="Cierre">
+  <div class="in">
+    <div class="trophy">🏆</div>
+    <h2 id="finalTitle">Hagamos crecer juntos a los negocios</h2>
+    <p class="lead">Cuando un negocio crece, crece una familia. Cuando muchas familias crecen, crece un país.</p>
+    <div class="badges" id="badges"></div>
+    <div class="ctas">
+      <a class="chip alt" id="ctaAlly" href="#" target="_blank" rel="noopener">Quiero ser aliado</a>
+      <a class="chip" id="ctaInvest" href="#" target="_blank" rel="noopener">Quiero conversar sobre inversión</a>
+      <a class="chip" href="https://waykibiz.vercel.app/" target="_blank" rel="noopener">Probar Waykibiz</a>
+    </div>
+    <p style="margin:0">Rubens Temoche · WhatsApp +51 993 224 286 · waykibiz.vercel.app</p>
+  </div>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;bottom:0;left:0;right:0;height:72px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(3vw,14px);background:var(--paper);border-top:2px solid var(--line)}
+.nav button{min-height:48px;min-width:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:600}
+.nav button.go{background:var(--ink);color:#fff}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nav .dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0;min-height:0;min-width:0}
+.nav .dot.v{background:var(--sun);outline:1px solid var(--ink)}
+.nav .dot.cur{background:var(--acc)}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-140px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:9;transition:transform .35s;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.toast i{color:var(--sun);font-style:normal}
+@media(max-width:520px){.dots{display:none}}
+</style>
+<nav class="nav" aria-label="Navegación de la presentación">
+  <button type="button" id="prev" aria-label="Lámina anterior">← Atrás</button>
+  <div class="dots" id="dots"></div>
+  <button type="button" class="go" id="next">Siguiente →</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const WA='51993224286';
+const deck=document.getElementById('deck');
+const slides=[...document.querySelectorAll('.sl')];
+const N=slides.length;
+let st={v:{},b:{},a:{},f:{},r:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('wk_pitch')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wk_pitch',JSON.stringify(st))}catch(e){}};
+const BADGES=[['eco','Explorador del ecosistema'],['model','Experto en el modelo'],['road','Visionario de la ruta'],['end','Presentación completa']];
+let tt;function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function hud(){
+  const visited=Object.keys(st.v).length,bc=BADGES.filter(b=>st.b[b[0]]).length;
+  const pts=visited*10+bc*25;
+  document.getElementById('pts').textContent=pts;
+  document.getElementById('badgeCount').textContent=bc;
+  const pct=Math.round(visited/N*100);
+  document.getElementById('xpbar').style.width=pct+'%';
+  document.querySelector('.xp').setAttribute('aria-valuenow',pct);
+  document.getElementById('badges').innerHTML=BADGES.map(b=>'<span class="bd'+(st.b[b[0]]?' on':'')+'">'+(st.b[b[0]]?'🏅 ':'🔒 ')+b[1]+'</span>').join('');
+}
+function badge(id){if(st.b[id])return;st.b[id]=1;save();const b=BADGES.find(x=>x[0]===id);toast('Insignia ganada: <i>'+b[1]+'</i> +25 pts');hud()}
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map((s,i)=>'<button class="dot" type="button" aria-label="Ir a la lámina '+(i+1)+'" data-i="'+i+'"></button>').join('');
+dots.addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)go(+d.dataset.i)});
+let cur=0;
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+function setCur(i){
+  cur=i;slides[i].classList.add('seen');
+  if(!st.v[i]){st.v[i]=1;save();if(i>0)toast('+10 pts · '+(slides[i].getAttribute('aria-label')))}
+  if(i===N-1)badge('end');
+  [...dots.children].forEach((d,k)=>{d.classList.toggle('v',!!st.v[k]);d.classList.toggle('cur',k===i)});
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').textContent=i===N-1?'¡Fin! 🏆':'Siguiente →';
+  hud();
+}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55)setCur(slides.indexOf(e.target))})},{root:deck,threshold:[.55]});
+  slides.forEach(s=>io.observe(s));
+}else{slides.forEach(s=>s.classList.add('seen'));setCur(0)}
+
+const ACT=[['Comerciantes','Herramientas, aliados, capital y premios','Su uso y su perfil, con consentimiento'],['Marcas y proveedores','Un público segmentado por rubro y nivel','Ofertas, patrocinios y premios'],['Banca y fintech','Clientes perfilados y mejor preparados','Créditos con tasas preferentes'],['Estado','Llegar a quienes no conocen sus fondos','Fondos no reembolsables e incentivos'],['Emporios y municipios','Digitalizar a sus comerciantes','Respaldo y convocatoria'],['Inversionistas','Un canal replicable a millones de mypes','Capital para escalar']];
+const actors=document.getElementById('actors');
+function drawActors(sel){actors.innerHTML=ACT.map((a,i)=>'<button class="actor" type="button" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+(st.a[i]?'✓ ':'')+a[0]+'</button>').join('');document.getElementById('aCount').textContent=Object.keys(st.a).length+' de 6 explorados'}
+actors.addEventListener('click',e=>{const b=e.target.closest('.actor');if(!b)return;const i=+b.dataset.i;st.a[i]=1;save();document.getElementById('aGet').textContent=ACT[i][1];document.getElementById('aGive').textContent=ACT[i][2];drawActors(i);if(Object.keys(st.a).length===6)badge('eco')});
+drawActors(-1);
+
+const MOD=[['Comisiones','¿Cómo gana con los aliados?','Por cada cliente que un aliado gana a través de Waykibiz: software, seguros, internet.'],['Patrocinios','¿Qué pagan las marcas?','Destacar su tarjeta, patrocinar insignias, premios y concursos.'],['Referidos financieros','¿Y la banca?','Comisión por conectar negocios con entidades de crédito autorizadas.'],['Premium y asesorías','¿Y el comerciante?','Gratis lo esencial; pagan funciones avanzadas y asesoría en fondos y beneficios tributarios.']];
+const flips=document.getElementById('flips');
+flips.innerHTML=MOD.map((m,i)=>'<button class="flip'+(st.f[i]?' on':'')+'" type="button" data-i="'+i+'" aria-label="Voltear carta: '+m[0]+'"><div class="wrapf"><div class="face front"><h3>'+m[0]+'</h3><small>'+m[1]+' Toca para ver</small></div><div class="face back"><h3>'+m[0]+'</h3><p class="body">'+m[2]+'</p></div></div></button>').join('');
+flips.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f)return;f.classList.toggle('on');st.f[f.dataset.i]=1;save();if(Object.keys(st.f).length===4)badge('model')});
+
+const RD=[['1. Utilidad','Ahora','Herramientas gratis, insignias, calculadora y vitrina. Paga: comisiones de aliados. Meta: 100 comerciantes activos en Productores.',1],['2. Confianza','Luego','Nivel Wayki de cada negocio y reseñas de productos y servicios. Paga: aliados destacados y ofertas exclusivas.'],['3. Capital','Luego','Créditos con tasas preferentes a través de entidades autorizadas, y fondos no reembolsables. Paga: comisión por referir y asesorías.'],['4. Incentivos','Luego','Premios y concursos patrocinados: equipos, maquinaria y luego vehículos. Paga: marcas patrocinadoras.'],['5. Gran escala','Después','Grandes alianzas, vitrina para clientes, regiones y otros países. Paga: grandes marcas, banca e inversionistas.']];
+const road=document.getElementById('road');
+road.innerHTML=RD.map((r,i)=>'<button class="stg'+(r[3]?' now':'')+'" type="button" data-i="'+i+'" aria-expanded="false"><small>'+r[1]+'</small><b>'+r[0]+'</b></button>').join('');
+road.addEventListener('click',e=>{const b=e.target.closest('.stg');if(!b)return;const i=+b.dataset.i;[...road.children].forEach(c=>c.setAttribute('aria-expanded',String(c===b)));document.getElementById('roadDetail').textContent=RD[i][2];st.r[i]=1;save();if(Object.keys(st.r).length===5)badge('road')});
+
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+document.getElementById('ctaAlly').href=wa('Hola Rubens, vi la presentación de Waykibiz y me interesa ser aliado.');
+document.getElementById('ctaInvest').href=wa('Hola Rubens, vi la presentación de Waykibiz y me gustaría conversar sobre inversión.');
+hud();
+}
+</script>
+</body>
+</html>
