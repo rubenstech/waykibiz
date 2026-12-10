@@ -396,6 +396,7 @@ const CF=['cUnit','cVar','cFix','cQty','cMar'];
 const money=(v,d=2)=>'S/ '+v.toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
 let cs={};try{cs=JSON.parse(localStorage.getItem('wk_calc')||'{}')}catch(e){}
 CF.forEach(id=>{if(cs[id]!=null&&cs[id]!=='')document.getElementById(id).value=cs[id]});
+if(!document.getElementById('cMar').value)document.getElementById('cMar').value=30;
 function calcRun(user){
   const v=id=>parseFloat(document.getElementById(id).value)||0;
   const unit=v('cUnit'),vr=v('cVar'),fix=v('cFix'),qty=Math.floor(v('cQty')),mar=v('cMar');
