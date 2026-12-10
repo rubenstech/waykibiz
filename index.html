@@ -66,7 +66,7 @@ button,a.btn{font:inherit}
     <div class="who" id="whoTitle">¿Qué tipo de negocio tienes?</div>
     <div class="profiles" role="group" aria-labelledby="whoTitle">
       <button class="prof" type="button" data-p="comerciante" aria-pressed="false"><b>Comerciante de emporio</b><span>Tienda o puesto en Gamarra, Productores u otro emporio</span></button>
-      <button class="prof" type="button" data-p="promotor" aria-pressed="false"><b>Promotor de seguros</b><span>Vendes seguros de vida y orientas a tus clientes</span></button>
+      <button class="prof" type="button" data-p="fabricante" aria-pressed="false"><b>Fabricante o taller</b><span>Confección, estampado, bordado u otra producción</span></button>
       <button class="prof" type="button" data-p="emprendedor" aria-pressed="false"><b>Emprendedor</b><span>Estás empezando o haciendo crecer tu negocio</span></button>
     </div>
   </div>
@@ -105,7 +105,7 @@ button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
         <div class="num">1</div>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="10" fill="#ffd23f"/><circle cx="24" cy="28" r="7" fill="#151515"/><path d="M14 46c2-7 7-10 10-10s8 3 10 10" fill="#151515"/><rect x="38" y="22" width="14" height="5" rx="2.5" fill="#151515"/><rect x="38" y="32" width="10" height="5" rx="2.5" fill="#151515"/></svg>
         <h3>Elige tu perfil</h3>
-        <p>Cuéntanos qué tipo de negocio tienes: comerciante, promotor o emprendedor.</p>
+        <p>Cuéntanos qué tipo de negocio tienes: comerciante, fabricante o emprendedor.</p>
         <span class="go">Elegir ahora →</span>
       </button>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -173,15 +173,13 @@ button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
 <script>
 {
 const WA='51993224286';
-const NAMES={comerciante:'comerciante de emporio',promotor:'promotor de seguros',emprendedor:'emprendedor'};
+const NAMES={comerciante:'comerciante de emporio',fabricante:'fabricante o taller',emprendedor:'emprendedor'};
 const ITEMS=[
- {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',for:['comerciante','emprendedor']},
- {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',for:['comerciante','emprendedor']},
- {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',for:['comerciante','emprendedor']},
- {n:'Atención Express',k:'free',d:'Orienta en un minuto qué tipo de seguro de vida conviene según edad, sexo y lo que busca el cliente.',url:'https://atencion-express-smartworld-ai.vercel.app/',go:'Abrir Atención Express',for:['promotor','comerciante']},
- {n:'Necesidades de protección',k:'free',d:'Cifras orientativas de cobertura por necesidad: familia, educación, jubilación, persona clave y más.',url:'https://atencion-express-necesidades.vercel.app/',go:'Ver cifras orientativas',for:['promotor']},
- {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',for:['comerciante','emprendedor','promotor']},
- {n:'Fondos no reembolsables',k:'ally',d:'Asesoría para postular a fondos que no se devuelven y a beneficios tributarios para innovar.',for:['emprendedor','comerciante']},
+ {n:'Gama Impulsa',k:'free',d:'Diagnóstico gratuito de tu negocio: 18 preguntas en unos 5 minutos para ver qué está sólido y qué necesita atención.',url:'https://gama-impulsa.vercel.app/',go:'Hacer mi diagnóstico',for:['comerciante','fabricante','emprendedor']},
+ {n:'Ruta Gamarra',k:'free',d:'Costeo de prendas por docena, simulador de cuota de préstamo, opciones de financiamiento y directorio de negocios.',url:'https://ruta-gamarra.vercel.app/',go:'Abrir Ruta Gamarra',for:['comerciante','fabricante','emprendedor']},
+ {n:'MaravIA',k:'ally',d:'Agentes de inteligencia artificial por WhatsApp para tu negocio: ventas, facturación, inventario y cobranzas.',for:['comerciante','fabricante','emprendedor']},
+ {n:'Seguro de vida',k:'ally',d:'Protege a tu familia y tu negocio. Te orientamos y te hacemos una cotización formal sin compromiso.',for:['comerciante','fabricante','emprendedor']},
+ {n:'Fondos no reembolsables',k:'ally',d:'Asesoría para postular a fondos que no se devuelven y a beneficios tributarios para innovar.',for:['emprendedor','fabricante','comerciante']},
  {n:'Internet para tu negocio',k:'soon',d:'Planes de internet con condiciones preferenciales para comerciantes. Pronto en Waykibiz.',for:['comerciante']}
 ];
 const KL={free:'Gratis',ally:'Aliado',soon:'Próximamente'};
