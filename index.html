@@ -139,6 +139,46 @@ button.step:hover{transform:translateY(-4px);box-shadow:8px 10px 0 var(--sun)}
 </section>
 
 <style>
+.lvl{background:light-dark(#fff8dc,#1d1a0f)}
+.lvl h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.lvl .sub{color:var(--soft);margin:0 0 20px}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:22px}
+.lname{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(26px,4vw,34px)}
+.pts{font-weight:600;color:var(--soft)}
+.lbar{flex:1 1 260px}
+.track{height:14px;border-radius:99px;background:light-dark(#eee3b0,#3a3420);overflow:hidden}
+.fill2{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .6s}
+.lbar small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.badge{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.medal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:light-dark(#ececec,#2b2b2b);color:#9a9a9a}
+.medal svg{width:32px;height:32px}
+.badge b{font-family:Rubik,sans-serif;font-size:17px}
+.badge span{font-size:14px;color:var(--soft)}
+.badge.on{border-color:var(--ink);box-shadow:4px 4px 0 var(--sun)}
+.badge.on .medal{background:var(--sun);color:#151515}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lv{padding:8px 14px;border-radius:99px;border:2px solid var(--line);font-weight:600;font-size:15px;color:var(--soft)}
+.lv.cur{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:#151515;color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s;z-index:9;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.toast i{color:var(--sun);font-style:normal}
+</style>
+<section class="band lvl" aria-labelledby="lvlTitle">
+  <div class="wrap">
+    <h2 id="lvlTitle">Tu nivel Wayki</h2>
+    <p class="sub">Gana insignias usando las herramientas y pidiendo soluciones. Cada insignia vale 20 puntos.</p>
+    <div class="lhead">
+      <div><div class="lname" id="lName">Emprendedor</div><div class="pts" id="lPts">0 puntos</div></div>
+      <div class="lbar"><div class="track"><div class="fill2" id="lFill"></div></div><small id="lNext">Te faltan 3 insignias para el nivel Comerciante</small></div>
+    </div>
+    <div class="badges" id="badges"></div>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
 .vit h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .vit .sub{color:var(--soft);margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
@@ -227,7 +267,7 @@ function render(){
     const rec=need?it.need.includes(need):(prof&&it.for.includes(prof));
     const link=it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.go)+'</a>':'';
     const ask='<a class="btn wa" href="'+esc(wa(msg(it.n)))+'" target="_blank" rel="noopener">'+(it.k==='soon'?'Avísame cuando esté':'Me interesa')+'</a>';
-    return '<article class="card'+(rec?' rec':'')+'"><div class="tags">'+(rec?'<span class="tag forU">Para ti</span>':'')+'<span class="tag '+it.k+'">'+KL[it.k]+'</span></div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+link+ask+'</article>';
+    return '<article class="card'+(rec?' rec':'')+'" data-n="'+esc(it.n)+'"><div class="tags">'+(rec?'<span class="tag forU">Para ti</span>':'')+'<span class="tag '+it.k+'">'+KL[it.k]+'</span></div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+link+ask+'</article>';
   }).join('');
   document.getElementById('ask').href=wa('Hola, vengo de Waykibiz. '+who()+(need?'':'Necesito ayuda con mi negocio.'));
 }
@@ -256,6 +296,49 @@ document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{
 document.getElementById('grid').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;mark(a.classList.contains('wa')?3:2)});
 document.getElementById('ask').addEventListener('click',()=>mark(3));
 paint();
+
+const ICO={
+ user:'<path d="M16 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm-10 12c1-6 5-9 10-9s9 3 10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ check:'<path d="M5 17l7 7L27 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+ calc:'<rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 9h10M11 16h2M19 16h2M11 22h2M19 22h2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ chat:'<path d="M5 6h22v15H14l-6 5v-5H5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+ shield:'<path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+ coin:'<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 9v14M12 12.5c0-2 8-2 8 0s-8 2-8 4.5 8 2.5 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'
+};
+const BADGES=[
+ {id:'perfil',n:'Perfil listo',d:'Elegiste perfil, rubro y necesidad',h:'Elige perfil, rubro y necesidad',i:'user'},
+ {id:'diag',n:'Diagnóstico hecho',d:'Abriste Gama Impulsa',h:'Abre Gama Impulsa',i:'check'},
+ {id:'costos',n:'Costos claros',d:'Abriste Ruta Gamarra',h:'Abre Ruta Gamarra',i:'calc'},
+ {id:'ventas',n:'Ventas con IA',d:'Pediste información de MaravIA',h:'Pide información de MaravIA',i:'chat'},
+ {id:'protegido',n:'Negocio protegido',d:'Pediste tu seguro de vida',h:'Pide tu seguro de vida',i:'shield'},
+ {id:'capital',n:'Plan de capital',d:'Pediste asesoría en fondos',h:'Pide asesoría en fondos',i:'coin'}
+];
+const LEVELS=[['Emprendedor',0],['Comerciante',3],['Empresario Wayki',5]];
+let got={};try{got=JSON.parse(localStorage.getItem('wk_badges')||'{}')}catch(e){}
+function award(id){if(got[id])return;got[id]=1;try{localStorage.setItem('wk_badges',JSON.stringify(got))}catch(e){}const b=BADGES.find(x=>x.id===id);toast('Insignia ganada: <i>'+esc(b.n)+'</i> +20 puntos');drawLvl()}
+let tt;function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+function drawLvl(){
+  const c=BADGES.filter(b=>got[b.id]).length;
+  let li=0;LEVELS.forEach((l,i)=>{if(c>=l[1])li=i});
+  document.getElementById('lName').textContent=LEVELS[li][0];
+  document.getElementById('lPts').textContent=(c*20)+' puntos · '+c+' de '+BADGES.length+' insignias';
+  const nx=LEVELS[li+1];
+  document.getElementById('lFill').style.width=(nx?Math.round((c-LEVELS[li][1])/(nx[1]-LEVELS[li][1])*100):100)+'%';
+  document.getElementById('lNext').textContent=nx?('Te faltan '+(nx[1]-c)+' insignia'+(nx[1]-c>1?'s':'')+' para el nivel '+nx[0]):(c===BADGES.length?'Completaste todas las insignias':'Llegaste al nivel más alto');
+  document.getElementById('badges').innerHTML=BADGES.map(b=>'<div class="badge'+(got[b.id]?' on':'')+'"><div class="medal"><svg viewBox="0 0 32 32" aria-hidden="true">'+ICO[b.i]+'</svg></div><b>'+b.n+'</b><span>'+(got[b.id]?b.d:'Cómo ganarla: '+b.h)+'</span></div>').join('');
+  document.getElementById('levels').innerHTML=LEVELS.map((l,i)=>'<span class="lv'+(i===li?' cur':'')+'">'+(i+1)+'. '+l[0]+'</span>').join('');
+}
+const checkPerfil=()=>{if(prof&&rub&&need)award('perfil')};
+document.getElementById('rubros').addEventListener('click',checkPerfil);
+document.getElementById('needs').addEventListener('click',checkPerfil);
+document.getElementById('grid').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const n=a.closest('.card').dataset.n,w=a.classList.contains('wa');
+  if(n==='Gama Impulsa'&&!w)award('diag');
+  if(n==='Ruta Gamarra'&&!w)award('costos');
+  if(n==='MaravIA'&&w)award('ventas');
+  if(n==='Seguro de vida'&&w)award('protegido');
+  if(n==='Fondos no reembolsables'&&w)award('capital');
+});
+drawLvl();
 }
 </script>
 </body>
